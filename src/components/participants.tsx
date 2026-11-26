@@ -15,6 +15,15 @@ export const participants: {
     image: "/images/participant-yasin.jpg",
   },
   {
+    name: "Mk Yurttaş",
+    role: "Artist and Researcher",
+    link: {
+      label: "Website",
+      href: "https://mkyurttas.com/",
+    },
+    image: "/images/participant-mk.jpg",
+  },
+  {
     name: "Michal Valko",
     role: "Researcher, Isara Labs",
     link: {
@@ -51,6 +60,15 @@ export const participants: {
     image: "/images/participant-selcuk.jpg",
   },
   {
+    name: "Mina Gürsel",
+    role: "Architect, Researcher",
+    link: {
+      label: "Website",
+      href: "https://drawingmatter.org/writer/tabanlioglu-mina-gursel/",
+    },
+    image: "/images/participant-mina.jpg",
+  },
+  {
     name: "Sattar Vakili",
     role: "Professor, University College London",
     link: {
@@ -80,6 +98,15 @@ export const participants: {
     imageClass: "object-[center_22%]",
   },
   {
+    name: "Arya Akhavan",
+    role: "Researcher, Oxford University",
+    link: {
+      label: "Google Scholar",
+      href: "https://scholar.google.com/citations?user=lopam2wAAAAJ&hl=en",
+    },
+    image: "/images/participant-arya.jpg",
+  },
+  {
     name: "Oleg Moshkovich",
     role: "AI Engineer, The AIR Lab",
     link: {
@@ -97,6 +124,24 @@ export const participants: {
     },
     image: "/images/participant-aysegul.jpg",
     imageClass: "object-[center_30%]",
+  },
+  {
+    name: "Tyler Farghly",
+    role: "Researcher, Sierra, Paris",
+    link: {
+      label: "Website",
+      href: "https://tylerkf.github.io/",
+    },
+    image: "/images/participant-tyler.jpg",
+  },
+  {
+    name: "Ieva Rutė",
+    role: "Artist, Researcher and Traveler",
+    link: {
+      label: "Instagram",
+      href: "https://www.instagram.com/garuda_art_of_impermanence/",
+    },
+    image: "/images/participant-ieva.jpg",
   },
 ];
 

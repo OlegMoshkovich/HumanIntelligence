@@ -1,68 +1,8 @@
 import Link from "next/link";
+import { participants } from "@/components/participants";
 import { VenueCarousel } from "@/components/venue-carousel";
 import { HomeGallery } from "@/components/home-gallery";
 import { SocialLinks } from "@/components/social-links";
-
-const people: {
-  name: string;
-  role: string;
-  image: string;
-  imageClass?: string;
-}[] = [
-  {
-    name: "Yasin Abbasi Yadkori",
-    role: "Researcher, The AIR Lab; ex-DeepMind",
-    image: "/images/participant-yasin.jpg",
-  },
-  {
-    name: "Michal Valko",
-    role: "Researcher, Isara Labs",
-    image: "/images/participant-michal.jpg",
-  },
-  {
-    name: "Eric Moulines",
-    role: "Professor, Dean, Computing and Mathematical Sciences, MBZUAI",
-    image: "/images/participant-eric.jpg",
-  },
-  {
-    name: "Anna Aristova",
-    role: "Artist and Multidisciplinary Educator",
-    image: "/images/participant-anna.jpg",
-  },
-  {
-    name: "Selçuk Artut",
-    role: "Artist and Researcher",
-    image: "/images/participant-selcuk.jpg",
-  },
-  {
-    name: "Sattar Vakili",
-    role: "Professor, University College London",
-    image: "/images/participant-sattar.jpg",
-  },
-  {
-    name: "Dilan Bozer",
-    role: "Artist",
-    image: "/images/participant-dilan.jpg",
-    imageClass: "object-[center_18%]",
-  },
-  {
-    name: "Tolga Birdal",
-    role: "Professor, Imperial College London",
-    image: "/images/participant-tolga.jpg",
-    imageClass: "object-[center_22%]",
-  },
-  {
-    name: "Oleg Moshkovich",
-    role: "AI Engineer, The AIR Lab",
-    image: "/images/participant-oleg.jpg",
-  },
-  {
-    name: "Aysegul Akyuz",
-    role: "Somatic & Movement Artist",
-    image: "/images/participant-aysegul.jpg",
-    imageClass: "object-[center_30%]",
-  },
-];
 
 const events = [
   {
@@ -221,7 +161,7 @@ export function HomeMobile() {
           Participants
         </h3>
         <ul className="-mx-5 mt-4 flex gap-4 overflow-x-auto px-5 pb-2">
-          {people.map((person) => (
+          {participants.map((person) => (
             <li key={person.name} className="w-[163px] shrink-0">
               <div className="relative size-[163px] overflow-hidden">
                 <img
