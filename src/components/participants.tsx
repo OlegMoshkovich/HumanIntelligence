@@ -15,15 +15,6 @@ export const participants: {
     image: "/images/participant-yasin.jpg",
   },
   {
-    name: "Mk Yurttaş",
-    role: "Artist and Researcher",
-    link: {
-      label: "Website",
-      href: "https://mkyurttas.com/",
-    },
-    image: "/images/participant-mk.jpg",
-  },
-  {
     name: "Michal Valko",
     role: "Researcher, Isara Labs",
     link: {
@@ -142,6 +133,15 @@ export const participants: {
       href: "https://www.instagram.com/garuda_art_of_impermanence/",
     },
     image: "/images/participant-ieva.jpg",
+  },
+  {
+    name: "Mk Yurttaş",
+    role: "Artist and Researcher",
+    link: {
+      label: "Website",
+      href: "https://mkyurttas.com/",
+    },
+    image: "/images/participant-mk.jpg",
   },
 ];
 
