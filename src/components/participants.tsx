@@ -107,14 +107,13 @@ export const participants: {
     image: "/images/participant-oleg.jpg",
   },
   {
-    name: "Aysegul Akyuz",
-    role: "Somatic & Movement Artist",
+    name: "Ieva Rutė",
+    role: "Artist, Researcher and Traveler",
     link: {
       label: "Instagram",
-      href: "https://www.instagram.com/aysegulakyuzz",
+      href: "https://www.instagram.com/garuda_art_of_impermanence/",
     },
-    image: "/images/participant-aysegul.jpg",
-    imageClass: "object-[center_30%]",
+    image: "/images/participant-ieva.jpg",
   },
   {
     name: "Tyler Farghly",
@@ -126,13 +125,14 @@ export const participants: {
     image: "/images/participant-tyler.jpg",
   },
   {
-    name: "Ieva Rutė",
-    role: "Artist, Researcher and Traveler",
+    name: "Aysegul Akyuz",
+    role: "Somatic & Movement Artist",
     link: {
       label: "Instagram",
-      href: "https://www.instagram.com/garuda_art_of_impermanence/",
+      href: "https://www.instagram.com/aysegulakyuzz",
     },
-    image: "/images/participant-ieva.jpg",
+    image: "/images/participant-aysegul.jpg",
+    imageClass: "object-[center_30%]",
   },
   {
     name: "Mk Yurttaş",
@@ -142,6 +142,15 @@ export const participants: {
       href: "https://mkyurttas.com/",
     },
     image: "/images/participant-mk.jpg",
+  },
+  {
+    name: "Viktoria Sorochinski",
+    role: "Artist-photographer, educator, curator",
+    link: {
+      label: "Website",
+      href: "https://www.viktoria-sorochinski.com/",
+    },
+    image: "/images/participant-viktoria.jpg",
   },
 ];
 
