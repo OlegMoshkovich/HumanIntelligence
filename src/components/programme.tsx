@@ -1,7 +1,10 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { RegisterInterestButton } from "@/components/register-interest";
+import {
+  RegisterInterestButton,
+  type RsvpEventId,
+} from "@/components/register-interest";
 
 const researchPresentations =
   "45 minutes — Research Presentations: Scientists, artists and researchers introduce questions central to their current research and creative practices, encouraging interdisciplinary exchange.";
@@ -35,7 +38,7 @@ type Session = {
   time: string;
   title: string;
   note?: string;
-  rsvp?: boolean;
+  rsvp?: RsvpEventId;
   paragraphs?: string[];
   list?: string[];
   after?: string;
@@ -74,7 +77,7 @@ const days: {
         time: "14:00–17:00",
         title: "Interdisciplinary Workshops",
         note: "Public programme — advance reservation required. Limited capacity.",
-        rsvp: true,
+        rsvp: "dec15-workshops",
         paragraphs: workshopLead,
         list: [
           "60 minutes — Somatic Practice with Ayşegül Akyüz: A collective, body-oriented experience designed to establish a shared starting point, encourage embodied awareness and foster connections between participants.",
@@ -87,7 +90,7 @@ const days: {
         time: "17:30–19:30",
         title: "Muhabbet: Tea and Open Conversations",
         note: "Public programme — advance reservation required.",
-        rsvp: true,
+        rsvp: "dec15-muhabbet",
         paragraphs: [
           `${muhabbetLead} The discussion will consider how we understand and speak about data, security and intelligence, and how these questions relate to both individual and collective experience.`,
         ],
@@ -125,7 +128,7 @@ const days: {
         time: "14:00–17:00",
         title: "Interdisciplinary Workshops",
         note: "Public programme — advance reservation required. Limited capacity.",
-        rsvp: true,
+        rsvp: "dec16-workshops",
         paragraphs: workshopLead,
         list: [
           "60 minutes — Creative Practice: A collective, creative-oriented experience designed to establish a shared starting point, encourage embodied awareness and foster connections between participants.",
@@ -138,7 +141,7 @@ const days: {
         time: "17:30–19:30",
         title: "Muhabbet: Tea and Open Conversations",
         note: "Public programme — advance reservation required.",
-        rsvp: true,
+        rsvp: "dec16-muhabbet",
         paragraphs: [
           `${muhabbetLead} The session will explore some of the most pressing questions of our time from perspectives that extend beyond conventional scientific and technological discourse.`,
         ],
@@ -213,7 +216,7 @@ const days: {
   },
 ];
 
-function RsvpButton({ session }: { session: string }) {
+function RsvpButton({ session }: { session: RsvpEventId }) {
   return (
     <RegisterInterestButton
       session={session}
@@ -270,11 +273,7 @@ export function Programme() {
                 title={session.title}
                 note={session.note}
                 action={
-                  session.rsvp ? (
-                    <RsvpButton
-                      session={`${day.label.split("|").pop()?.trim()}, ${session.time} — ${session.title}`}
-                    />
-                  ) : undefined
+                  session.rsvp ? <RsvpButton session={session.rsvp} /> : undefined
                 }
               >
                 {session.paragraphs || session.list || session.facilitated ? (

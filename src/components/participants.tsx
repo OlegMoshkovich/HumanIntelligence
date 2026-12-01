@@ -89,6 +89,15 @@ export const participants: {
     imageClass: "object-[center_22%]",
   },
   {
+    name: "Viktoria Sorochinski",
+    role: "Artist-photographer, educator, curator",
+    link: {
+      label: "Website",
+      href: "https://www.viktoria-sorochinski.com/",
+    },
+    image: "/images/participant-viktoria.jpg",
+  },
+  {
     name: "Arya Akhavan",
     role: "Researcher, Oxford University",
     link: {
@@ -142,15 +151,6 @@ export const participants: {
       href: "https://mkyurttas.com/",
     },
     image: "/images/participant-mk.jpg",
-  },
-  {
-    name: "Viktoria Sorochinski",
-    role: "Artist-photographer, educator, curator",
-    link: {
-      label: "Website",
-      href: "https://www.viktoria-sorochinski.com/",
-    },
-    image: "/images/participant-viktoria.jpg",
   },
 ];
 

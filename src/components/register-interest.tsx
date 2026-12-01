@@ -1,6 +1,27 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+
+export const rsvpEvents = [
+  {
+    id: "dec15-workshops",
+    label: "Interdisciplinary Workshops | Dec 15, 14:00–17:00",
+  },
+  {
+    id: "dec15-muhabbet",
+    label: "Muhabbet: Tea & Open Conversations | Dec 15, 17:30–19:30",
+  },
+  {
+    id: "dec16-workshops",
+    label: "Interdisciplinary Workshops | Dec 16, 14:00–17:00",
+  },
+  {
+    id: "dec16-muhabbet",
+    label: "Muhabbet: Tea & Open Conversations | Dec 16, 17:30–19:30",
+  },
+] as const;
+
+export type RsvpEventId = (typeof rsvpEvents)[number]["id"];
 
 export function RegisterInterestButton({
   className,
@@ -9,7 +30,7 @@ export function RegisterInterestButton({
 }: {
   className?: string;
   children: React.ReactNode;
-  session?: string;
+  session?: RsvpEventId;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -28,30 +49,77 @@ function RegisterDialog({
   session,
 }: {
   onClose: () => void;
-  session?: string;
+  session?: RsvpEventId;
 }) {
   const titleId = useId();
+  const listId = useId();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [selected, setSelected] = useState<RsvpEventId[]>(
+    session ? [session] : [],
+  );
+  const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
+      if (event.key !== "Escape") return;
+      if (menuOpen) {
+        setMenuOpen(false);
+        return;
+      }
+      onClose();
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [menuOpen, onClose]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onPointerDown(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [menuOpen]);
+
+  function toggleEvent(id: RsvpEventId) {
+    setSelected((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
+  }
+
+  const selectedEvents = rsvpEvents.filter((event) => selected.includes(event.id));
+  const trimmedName = name.trim();
+  const trimmedEmail = email.trim();
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+  const canSubmit =
+    trimmedName.length > 0 && emailValid && selectedEvents.length > 0 && status !== "sending";
+  const summary =
+    selectedEvents.length === 0
+      ? "Select an event"
+      : selectedEvents.length === 1
+        ? selectedEvents[0].label
+        : `${selectedEvents[0].label}, +${selectedEvents.length - 1}`;
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!canSubmit) return;
     setStatus("sending");
     setMessage("");
+    const sessions = selectedEvents.map((item) => item.label);
     const response = await fetch("/api/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, session }),
+      body: JSON.stringify({
+        name: trimmedName,
+        email: trimmedEmail,
+        sessions,
+      }),
     });
     const payload = (await response.json().catch(() => null)) as { error?: string } | null;
     if (!response.ok) {
@@ -90,13 +158,6 @@ function RegisterDialog({
             </svg>
           </button>
         </div>
-        {session ? (
-          <p className="mt-4 text-[16px] leading-[26px]">
-            <span className="font-medium">Session</span>
-            <br />
-            {session}
-          </p>
-        ) : null}
         {status === "sent" ? (
           <p className="mt-6 text-[16px] leading-[26px]">
             Thank you. Your interest has been sent.
@@ -111,7 +172,7 @@ function RegisterDialog({
                 autoComplete="name"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                className="h-12 border border-black bg-white px-3 text-[16px] font-normal"
+                className="h-12 rounded-xl bg-white px-3 text-[16px] font-normal outline-none"
               />
             </label>
             <label className="grid gap-2 text-[14px] font-medium">
@@ -123,16 +184,89 @@ function RegisterDialog({
                 autoComplete="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="h-12 border border-black bg-white px-3 text-[16px] font-normal"
+                className="h-12 rounded-xl bg-white px-3 text-[16px] font-normal outline-none"
               />
             </label>
+            <div className="grid gap-2 text-[14px] font-medium" ref={menuRef}>
+              <span id={`${listId}-label`}>I&apos;m interested in attending</span>
+              <button
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={menuOpen}
+                aria-controls={listId}
+                aria-labelledby={`${listId}-label`}
+                onClick={() => setMenuOpen((open) => !open)}
+                className="flex h-12 w-full items-center justify-between gap-3 rounded-xl bg-white px-3 text-left text-[14px] font-normal"
+              >
+                <span
+                  className={`min-w-0 truncate ${
+                    selectedEvents.length === 0 ? "text-black/45" : "text-black"
+                  }`}
+                >
+                  {summary}
+                </span>
+                <svg
+                  width="12"
+                  height="8"
+                  viewBox="0 0 12 8"
+                  aria-hidden="true"
+                  className={`shrink-0 transition-transform ${menuOpen ? "rotate-180" : ""}`}
+                >
+                  <path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="black" strokeWidth="1.5" />
+                </svg>
+              </button>
+              {menuOpen ? (
+                <ul
+                  id={listId}
+                  role="listbox"
+                  aria-multiselectable="true"
+                  aria-labelledby={`${listId}-label`}
+                  className="overflow-hidden rounded-xl bg-white py-1 shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
+                >
+                  {rsvpEvents.map((event) => {
+                    const checked = selected.includes(event.id);
+                    return (
+                      <li key={event.id} role="option" aria-selected={checked}>
+                        <button
+                          type="button"
+                          onClick={() => toggleEvent(event.id)}
+                          className="flex w-full items-start gap-3 px-3 py-2.5 text-left text-[13px] leading-[18px] font-normal"
+                        >
+                          <span
+                            className={`mt-0.5 flex size-[16px] shrink-0 items-center justify-center rounded-[3px] border ${
+                              checked
+                                ? "border-accent bg-accent text-white"
+                                : "border-black/35 bg-white"
+                            }`}
+                            aria-hidden="true"
+                          >
+                            {checked ? (
+                              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                                <path
+                                  d="M1 3.5L3.8 6.5L9 1"
+                                  stroke="currentColor"
+                                  strokeWidth="1.6"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            ) : null}
+                          </span>
+                          <span>{event.label}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : null}
+            </div>
             {status === "error" ? (
               <p className="text-[14px] leading-normal text-accent">{message}</p>
             ) : null}
             <button
               type="submit"
-              disabled={status === "sending"}
-              className="mt-2 inline-flex h-[46px] items-center justify-center rounded-[20px] bg-black px-7 text-[16px] font-medium text-white disabled:opacity-60"
+              disabled={!canSubmit}
+              className="mt-2 inline-flex h-[46px] items-center justify-center rounded-[20px] bg-black px-7 text-[16px] font-medium text-white disabled:opacity-40"
             >
               {status === "sending" ? "Sending…" : "Submit"}
             </button>
