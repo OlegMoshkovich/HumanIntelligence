@@ -15,15 +15,6 @@ export const participants: {
     image: "/images/participant-yasin.jpg",
   },
   {
-    name: "Michal Valko",
-    role: "Researcher, Isara Labs",
-    link: {
-      label: "Github",
-      href: "https://misovalko.github.io/",
-    },
-    image: "/images/participant-michal.jpg",
-  },
-  {
     name: "Eric Moulines",
     role: "Professor, Dean, Computing and Mathematical Sciences, MBZUAI",
     link: {
@@ -151,6 +142,15 @@ export const participants: {
       href: "https://mkyurttas.com/",
     },
     image: "/images/participant-mk.jpg",
+  },
+  {
+    name: "Onur Nevşehir",
+    role: "Musician / Composer",
+    link: {
+      label: "Instagram",
+      href: "https://www.instagram.com/onurnevsehir/",
+    },
+    image: "/images/participant-onur.jpg",
   },
 ];
 
