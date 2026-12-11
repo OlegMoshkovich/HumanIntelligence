@@ -9,7 +9,11 @@ export const rsvpEvents = [
   },
   {
     id: "dec15-muhabbet",
-    label: "Muhabbet: Tea & Open Conversations | Dec 15, 17:30–19:30",
+    label: "Muhabbet: On the Loss and Creation of Meaning | Dec 15, 18:00–20:00",
+  },
+  {
+    id: "dec16-beyond-words",
+    label: "BEYOND WORDS | Dec 16, 10:30–12:30",
   },
   {
     id: "dec16-workshops",
@@ -17,7 +21,7 @@ export const rsvpEvents = [
   },
   {
     id: "dec16-muhabbet",
-    label: "Muhabbet: Tea & Open Conversations | Dec 16, 17:30–19:30",
+    label: "Muhabbet: Tea & Open Conversations | Dec 16, 18:00–20:00",
   },
 ] as const;
 

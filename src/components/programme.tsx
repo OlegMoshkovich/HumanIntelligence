@@ -6,33 +6,16 @@ import {
   type RsvpEventId,
 } from "@/components/register-interest";
 
-const researchPresentations =
-  "45 minutes — Research Presentations: Scientists, artists and researchers introduce questions central to their current research and creative practices, encouraging interdisciplinary exchange.";
-
-const workshopTail = [
-  "10 minutes — Break",
-  "30 minutes — Collective Creative Experimentation: A participatory artistic workshop involving drawing, painting, movement or other forms of embodied exploration.",
-  "30 minutes — Open Discussion and Reflection: A collective conversation reflecting on the research, shared experiences and questions emerging from the workshops.",
-];
-
 const opening =
   "A collective opening bringing participants together through sensory experiences, exploring connections to place, history and the cultural heritage of Istanbul.";
 
-const researchSessions =
-  "Closed working sessions designed to encourage focused exchange, collaborative research and experimentation across scientific and creative disciplines.";
-
 const lunch = "Informal lunch at a local café near the symposium venue.";
-
-const workshopLead = [
-  "Participatory sessions bringing together scientists, artists and members of the public to explore questions surrounding creativity, intelligence and the changing role of the human.",
-  "Each session will follow a structured yet experimental format:",
-];
-
-const muhabbetLead =
-  "An intimate and unconventional format for collective dialogue, bringing together scientists, artists and members of the public in an open circle of conversation.";
 
 const dinner =
   "A shared dinner at a carefully selected local restaurant, offering an opportunity to continue conversations and connect in a relaxed, informal setting.";
+
+const muhabbetBody =
+  "An intimate collective dialogue, bringing together scientists, artists and members of the public in an open circle of conversation. This interdisciplinary session will focus on the creation, transformation and reconstruction of meaning in the age of artificial intelligence.";
 
 type Session = {
   time: string;
@@ -42,7 +25,7 @@ type Session = {
   paragraphs?: string[];
   list?: string[];
   after?: string;
-  facilitated?: boolean;
+  facilitator?: string;
 };
 
 const days: {
@@ -54,19 +37,24 @@ const days: {
 }[] = [
   {
     label: "Day 1 | December 15",
-    title: "15 December | Symposium and Workshops",
+    title: "15 December | Schedule",
     venue: "Venue: ZIVO, Istanbul",
     sessions: [
       {
         time: "10:00–10:30",
         title: "Opening Session",
-        paragraphs: [opening],
+        paragraphs: [
+          opening,
+          "Memory and Encounters Through Tea — Ieva Rute: An ongoing participatory art project exploring human encounters through the ritual of sharing tea, collectively creating a photographic archive of shared moments. Intentionally left unfixed, the prints continue to transform through exposure to light, reflecting the transient and ever-changing nature of human memory.",
+        ],
       },
       {
         time: "10:30–12:30",
-        title: "Private Research and Working Sessions",
-        note: "For participating scientists, artists and creative practitioners only.",
-        paragraphs: [researchSessions],
+        title: "Where We Land",
+        paragraphs: [
+          "A somatic workshop exploring embodied bonds and evolutionary memory, approaching the body as a living field of knowledge, experience and relational intelligence.",
+        ],
+        facilitator: "Facilitated by Ayşegül Akyüz",
       },
       {
         time: "12:30–14:00",
@@ -78,23 +66,21 @@ const days: {
         title: "Interdisciplinary Workshops",
         note: "Public programme — advance reservation required. Limited capacity.",
         rsvp: "dec15-workshops",
-        paragraphs: workshopLead,
         list: [
-          "60 minutes — Somatic Practice with Ayşegül Akyüz: A collective, body-oriented experience designed to establish a shared starting point, encourage embodied awareness and foster connections between participants.",
-          researchPresentations,
-          ...workshopTail,
+          "14:00–15:00 — Metastabilities, facilitated by MK Yurttaş: A performative research workshop investigating the shifting roles of human and machine within the creative process. Situated within critical posthuman discourse, it introduces the notion of becoming-machine within metastability as a starting point.",
+          "15:00–15:45 — AI: Histories and Futures, presented by Dr. Yasin Abbasi-Yadkori and Dr. Sattar Vakili: A lecture tracing the historical development of artificial intelligence, reflecting on lessons learned throughout its evolution and considering emerging directions and possible futures.",
+          "10 minutes — Break",
+          "16:00–17:00 — How Do We Surprise Ourselves?, facilitated by Onur Nevşehir: A narrative on the child, the animal, the monster, the spirit, Zen, decision-making, and the act of stopping and starting oneself. A workshop grounded in the exploration of the body, voice and music. Drawing on various ideas and incorporating practical experimentation, the workshop will explore how one might come to terms with one's own radical side.",
         ],
       },
-      { time: "17:00–17:30", title: "Break" },
+      { time: "17:00–18:00", title: "Break" },
       {
-        time: "17:30–19:30",
-        title: "Muhabbet: Tea and Open Conversations",
-        note: "Public programme — advance reservation required.",
+        time: "18:00–20:00",
+        title: "Muhabbet: On the Loss and Creation of Meaning",
+        note: "Public programme — advance reservation required. Please arrive at least 15 minutes before the scheduled start time.",
         rsvp: "dec15-muhabbet",
-        paragraphs: [
-          `${muhabbetLead} The discussion will consider how we understand and speak about data, security and intelligence, and how these questions relate to both individual and collective experience.`,
-        ],
-        facilitated: true,
+        paragraphs: [muhabbetBody],
+        facilitator: "Facilitated by Anna Aristova and Dilan Bozer.",
       },
       {
         time: "20:00–Late",
@@ -115,9 +101,13 @@ const days: {
       },
       {
         time: "10:30–12:30",
-        title: "Private Research and Working Sessions",
-        note: "For participating scientists, artists and creative practitioners only.",
-        paragraphs: [researchSessions],
+        title: "BEYOND WORDS: From Vocal Expression to Visual Language",
+        note: "Public programme — advance reservation required.",
+        rsvp: "dec16-beyond-words",
+        paragraphs: [
+          "Rooted in Sorochinski’s artistic practice and personal experience of immigration, this workshop explores human connection beyond linguistic and cultural boundaries. Participants will experiment with vocal expression as a starting point for visual creation, exploring how shared human experiences connect us despite subjective perceptions and cultural differences, while reflecting on human creativity in the age of artificial intelligence.",
+        ],
+        facilitator: "By Viktoria Sorochinski",
       },
       {
         time: "12:30–14:00",
@@ -129,23 +119,20 @@ const days: {
         title: "Interdisciplinary Workshops",
         note: "Public programme — advance reservation required. Limited capacity.",
         rsvp: "dec16-workshops",
-        paragraphs: workshopLead,
         list: [
-          "60 minutes — Creative Practice: A collective, creative-oriented experience designed to establish a shared starting point, encourage embodied awareness and foster connections between participants.",
-          researchPresentations,
-          ...workshopTail,
+          "14:00–15:00 — Somatic Workshop with Ayşegül Akyüz: A collective artistic or body-oriented exercise designed to establish a shared starting point and encourage connection between participants.",
+          "10 minutes — Break",
+          "15:15–17:00 — Research Presentations: Arya Akhavan, Viktoria Sorochinski, Tyler Farghly",
         ],
       },
-      { time: "17:00–17:30", title: "Break" },
+      { time: "17:00–18:00", title: "Break" },
       {
-        time: "17:30–19:30",
+        time: "18:00–20:00",
         title: "Muhabbet: Tea and Open Conversations",
         note: "Public programme — advance reservation required.",
         rsvp: "dec16-muhabbet",
-        paragraphs: [
-          `${muhabbetLead} The session will explore some of the most pressing questions of our time from perspectives that extend beyond conventional scientific and technological discourse.`,
-        ],
-        facilitated: true,
+        paragraphs: [muhabbetBody],
+        facilitator: "Facilitated by Anna Aristova and Dilan Bozer",
       },
       {
         time: "20:00–Late",
@@ -166,6 +153,11 @@ const days: {
           "Closed working sessions focused on artificial intelligence research, mathematics and engineering. The format will encourage informal, in-depth exchange through whiteboard discussions, presentations of ongoing research, collaborative problem-solving and the exploration of open research questions.",
           "Coffee, tea and refreshments will be available throughout, creating a relaxed and collaborative working environment.",
         ],
+        list: [
+          "Mindful Clay & Non-Verbal Conversation for creatives, by Ieva Rute: A playful, hands-on workshop exploring the emotional and intuitive dimensions of clay through tactile engagement, non-verbal dialogue and spontaneous creative expression. By returning the clay to its original state, the workshop embraces the material’s natural cycle of transformation and renewal, prioritising process over permanence.",
+          "AI & Mathematics: Research Workshops — An internal research session for AI scientists and mathematicians to present ongoing work, exchange perspectives, and engage in collaborative discussions on emerging questions in artificial intelligence.",
+          "Collective Creative Experimentation: Discovering New Methods of Research in Science and Creative Fields, by Anna Aristova: A participatory artistic workshop exploring new approaches to research through collective experimentation and embodied creativity. Participants will engage in activities such as drawing, painting, movement, and other forms of sensory and embodied exploration.",
+        ],
       },
       {
         time: "15:00–Late",
@@ -173,7 +165,7 @@ const days: {
         note: "For participating practitioners and invited guests only.",
         paragraphs: [
           "An informal afternoon and evening bringing together participants and invited guests through live music, food, drinks and conversation. The gathering offers an opportunity to continue discussions beyond the formal symposium programme, fostering personal connections and interdisciplinary exchange.",
-          "Venue: A private residence approximately 40 minutes from central Istanbul.",
+          "Venue: A private residence in Emirgan",
         ],
       },
     ],
@@ -276,7 +268,9 @@ export function Programme() {
                   session.rsvp ? <RsvpButton session={session.rsvp} /> : undefined
                 }
               >
-                {session.paragraphs || session.list || session.facilitated ? (
+                {session.paragraphs ||
+                session.list ||
+                session.facilitator ? (
                   <div className="space-y-4">
                     {session.paragraphs?.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
@@ -289,10 +283,8 @@ export function Programme() {
                       </ul>
                     ) : null}
                     {session.after ? <p>{session.after}</p> : null}
-                    {session.facilitated ? (
-                      <p className="italic">
-                        Facilitated by Anna Aristova and Dilan Bozer.
-                      </p>
+                    {session.facilitator ? (
+                      <p className="italic">{session.facilitator}</p>
                     ) : null}
                   </div>
                 ) : null}

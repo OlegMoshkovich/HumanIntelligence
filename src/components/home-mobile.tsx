@@ -7,20 +7,20 @@ import { SocialLinks } from "@/components/social-links";
 const events = [
   {
     when: "15 December",
-    title: "Symposium and Workshops",
-    body: "A collective opening through sensory experiences, exploring place, history and the cultural heritage of Istanbul. The afternoon is a public programme of interdisciplinary workshops, followed by Muhabbet and dinner.",
+    title: "Schedule",
+    body: "Opening with Ieva Rute’s tea ritual, Where We Land with Ayşegül Akyüz, then a public afternoon of workshops — Metastabilities, AI Histories and Futures, and How Do We Surprise Ourselves? — followed by Muhabbet and dinner.",
     note: "ZIVO",
   },
   {
     when: "16 December",
     title: "Symposium and Workshops",
-    body: "Private research sessions and a public creative workshop, with research presentations, collective experimentation, Muhabbet, and dinner.",
+    body: "Viktoria Sorochinski’s BEYOND WORDS workshop in the morning, then afternoon somatic practice, research presentations, Muhabbet, and dinner.",
     note: "ZIVO",
   },
   {
     when: "17 December",
     title: "Research, Exchange and Gathering",
-    body: "Closed working sessions on artificial intelligence research, mathematics and engineering, followed by music, food and conversation for participants and invited guests.",
+    body: "Closed research sessions across AI, mathematics and creative practice — including clay, collaborative research, and collective experimentation — then music, food and conversation in Emirgan.",
     note: "Private programme — by invitation",
   },
   {

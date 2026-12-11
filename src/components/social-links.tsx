@@ -34,7 +34,7 @@ const icons = {
 };
 
 const socials: { name: keyof typeof icons; href?: string }[] = [
-  { name: "Instagram", href: "https://www.instagram.com/human_x_intelligence" },
+  { name: "Instagram", href: "https://www.instagram.com/human.x.intelligence" },
   { name: "X" },
   { name: "LinkedIn" },
 ];
