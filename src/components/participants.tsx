@@ -152,6 +152,15 @@ export const participants: {
     },
     image: "/images/participant-onur.jpg",
   },
+  {
+    name: "Artun Demirsoy",
+    role: "Architect",
+    link: {
+      label: "Instagram",
+      href: "https://www.instagram.com/artundemirsoy/",
+    },
+    image: "/images/participant-artun.jpg",
+  },
 ];
 
 function PersonCard({
