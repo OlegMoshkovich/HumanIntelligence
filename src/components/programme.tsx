@@ -183,22 +183,23 @@ const days: {
         ],
       },
       {
-        time: "12:00–15:00",
+        time: "12:00–16:00",
         title: "Exploring Istanbul",
         paragraphs: [
-          "A shared cultural experience exploring Istanbul's historic centre, architecture, public spaces and cultural heritage.",
+          "Through a walk and an accompanying fanzine, Artun invites participants to read Istanbul through its materials, overlooked details and layers of everyday life.",
         ],
+        facilitator: "Facilitated by Artun Demirsoy",
       },
       {
-        time: "15:00–17:00",
-        title: "Traditional Turkish Hammam Experience",
+        time: "16:40–18:00",
+        title: "Kılıç Ali Paşa Hamam",
         paragraphs: [
-          "A visit to Kılıç Ali Paşa Hamamı, offering participants an opportunity to experience a traditional Turkish bathing ritual and engage with an important aspect of the city's cultural heritage.",
+          "Traditional Hamam experience in historic hamam built by Ottoman architect Mimar Sinan between 1578 and 1580.",
         ],
       },
       {
         time: "18:00–Late",
-        title: "Closing Dinner and Drinks at Cavit",
+        title: "Dinner and Drinks",
         paragraphs: [
           "A shared dinner marking the conclusion of the programme.",
           "An opportunity for participants to reflect on their experiences, strengthen new connections and explore possibilities for future dialogue and collaboration.",

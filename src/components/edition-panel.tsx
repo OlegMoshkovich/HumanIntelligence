@@ -27,7 +27,7 @@ const events = [
   {
     when: "18 December",
     title: "Cultural Experiences and Informal Exchange",
-    body: "Morning coffee and conversation, a shared exploration of historic Istanbul, a traditional hammam at Kılıç Ali Paşa, and a closing dinner at Cavit.",
+    body: "Morning coffee and conversation, Exploring Istanbul with Artun Demirsoy, a hammam at Kılıç Ali Paşa, and a closing dinner.",
     note: "Private programme — by invitation",
   },
 ];
